@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vigneshwar Reddy — CS Engineer & Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1729;--ink-2:#16213A;--paper:#F7F5F0;--paper-2:#EDE9DF;
+    --teal:#5EEAD4;--teal-dim:#2E7D6E;--amber:#F5A623;--slate:#8B95A8;--slate-dark:#4A5468;
+    --line:rgba(247,245,240,0.12);--line-dark:rgba(15,23,41,0.12);
+    --font-display:'Space Grotesk',sans-serif;--font-body:'Source Serif 4',serif;--font-mono:'JetBrains Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.6;overflow-x:hidden;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--teal);color:var(--ink);}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:3px;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(247,245,240,0.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-dark);}
+  .nav-inner{max-width:1080px;margin:0 auto;padding:18px 32px;display:flex;justify-content:space-between;align-items:center;}
+  .nav-logo{font-family:var(--font-mono);font-size:14px;font-weight:600;letter-spacing:.02em;}
+  .nav-logo span{color:var(--teal-dim);}
+  .nav-links{display:flex;gap:28px;font-family:var(--font-mono);font-size:13px;color:var(--slate-dark);}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links .num{color:var(--amber);}
+  @media(max-width:680px){.nav-links{display:none;}}
+
+  /* HERO */
+  .hero{background:var(--ink);color:var(--paper);min-height:100vh;display:flex;align-items:center;position:relative;padding:120px 0 80px;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(94,234,212,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(94,234,212,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,black 0%,transparent 75%);pointer-events:none;}
+  .hero-inner{position:relative;z-index:1;width:100%;}
+  .terminal{font-family:var(--font-mono);font-size:14px;color:var(--teal);margin-bottom:28px;opacity:.9;}
+  .terminal .prompt{color:var(--amber);}
+  .terminal .cursor{display:inline-block;width:8px;height:16px;background:var(--teal);margin-left:2px;animation:blink 1s step-end infinite;vertical-align:middle;}
+  @keyframes blink{0%,50%{opacity:1;}50.01%,100%{opacity:0;}}
+  .hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;letter-spacing:-.01em;margin-bottom:18px;}
+  .hero h1 .accent{color:var(--teal);}
+  .hero-sub{font-style:italic;font-size:clamp(1.05rem,2vw,1.3rem);color:var(--slate);max-width:560px;margin-bottom:36px;}
+  .hero-stats{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .stat{font-family:var(--font-mono);padding:18px 28px 18px 0;margin-right:28px;border-right:1px solid var(--line);flex:0 0 auto;}
+  .stat:last-child{border-right:none;}
+  .stat .val{font-size:1.6rem;font-weight:600;color:var(--paper);display:block;}
+  .stat .lbl{font-size:11.5px;color:var(--slate);text-transform:uppercase;letter-spacing:.06em;}
+  @media(max-width:680px){.hero-stats{flex-direction:column;}.stat{border-right:none;border-bottom:1px solid var(--line);padding:14px 0;margin-right:0;}}
+  .hero-cta{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{font-family:var(--font-mono);font-size:13px;padding:13px 24px;border-radius:3px;border:1px solid var(--teal);color:var(--ink);background:var(--teal);font-weight:600;transition:transform .15s ease,box-shadow .15s ease;display:inline-block;}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(94,234,212,.25);}
+  .btn-ghost{background:transparent;color:var(--paper);border:1px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal);box-shadow:none;}
+
+  /* SECTIONS */
+  section{padding:96px 0;}
+  .section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:48px;}
+  .section-tag{font-family:var(--font-mono);font-size:12.5px;color:var(--teal-dim);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;}
+  .section-head h2{font-family:var(--font-display);font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:600;letter-spacing:-.01em;}
+  .section-line{flex:1;height:1px;background:var(--line-dark);margin-bottom:8px;}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:start;}
+  .about-text p{font-size:1.05rem;color:var(--slate-dark);margin-bottom:18px;max-width:540px;}
+  .about-text strong{color:var(--ink);font-weight:600;}
+  .edu-card{background:var(--paper-2);border-left:3px solid var(--amber);padding:20px 24px;margin-bottom:16px;border-radius:0 4px 4px 0;}
+  .edu-card .school{font-family:var(--font-display);font-weight:600;font-size:1.05rem;margin-bottom:4px;}
+  .edu-card .degree{font-size:.92rem;color:var(--slate-dark);margin-bottom:8px;}
+  .edu-card .meta{font-family:var(--font-mono);font-size:12px;color:var(--teal-dim);display:flex;justify-content:space-between;}
+  @media(max-width:780px){.about-grid{grid-template-columns:1fr;}}
+
+  /* SKILLS */
+  .skills-section{background:var(--ink);color:var(--paper);}
+  .skills-section .section-tag{color:var(--teal);}
+  .skills-section .section-line{background:var(--line);}
+  .skill-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;}
+  .skill-col h3{font-family:var(--font-mono);font-size:12.5px;color:var(--amber);text-transform:uppercase;letter-spacing:.06em;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--line);}
+  .tag-cloud{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{font-family:var(--font-mono);font-size:13px;padding:7px 13px;border:1px solid var(--line);border-radius:3px;color:var(--paper);transition:border-color .15s,color .15s;}
+  .tag:hover{border-color:var(--teal);color:var(--teal);}
+  .soft-list{display:flex;flex-direction:column;gap:10px;}
+  .soft-list div{font-size:.95rem;color:var(--slate);padding-left:16px;border-left:2px solid var(--teal-dim);}
+  @media(max-width:780px){.skill-cols{grid-template-columns:1fr;gap:32px;}}
+
+  /* PROJECTS */
+  .commit-log{border:1px solid var(--line-dark);border-radius:6px;overflow:hidden;}
+  .commit{display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--line-dark);}
+  .commit:last-child{border-bottom:none;}
+  .commit-meta{background:var(--paper-2);padding:28px 20px;border-right:1px solid var(--line-dark);display:flex;flex-direction:column;gap:6px;}
+  .commit-hash{font-family:var(--font-mono);font-size:12px;color:var(--teal-dim);font-weight:600;}
+  .commit-date{font-family:var(--font-mono);font-size:11px;color:var(--slate);}
+  .commit-bar{width:24px;height:3px;background:var(--amber);border-radius:2px;margin-top:4px;}
+  .commit-body{padding:28px 28px 28px 32px;}
+  .commit-title{font-family:var(--font-display);font-size:1.25rem;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .commit-title a{display:inline-flex;align-items:center;gap:6px;font-size:.7em;font-family:var(--font-mono);color:var(--teal-dim);border:1px solid var(--teal-dim);border-radius:20px;padding:3px 11px;font-weight:500;transition:background .15s,color .15s;}
+  .commit-title a:hover{background:var(--teal-dim);color:var(--paper);}
+  .commit-stack{font-family:var(--font-mono);font-size:11.5px;color:var(--amber);margin-bottom:14px;letter-spacing:.02em;}
+  .commit-desc{color:var(--slate-dark);font-size:.97rem;margin-bottom:6px;}
+  .commit-diff{font-family:var(--font-mono);font-size:12px;margin-top:14px;display:inline-flex;align-items:center;gap:8px;color:var(--teal-dim);background:rgba(94,234,212,.08);padding:6px 12px;border-radius:4px;}
+  @media(max-width:680px){.commit{grid-template-columns:1fr;}.commit-meta{flex-direction:row;align-items:center;gap:14px;border-right:none;border-bottom:1px solid var(--line-dark);}}
+
+  /* CERTS */
+  .certs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media(max-width:900px){.certs-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:580px){.certs-grid{grid-template-columns:1fr;}}
+  .cert-card{border:1px solid var(--line-dark);border-radius:5px;padding:22px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s;}
+  .cert-card:hover{border-color:var(--teal-dim);transform:translateY(-3px);}
+  .cert-provider{font-family:var(--font-mono);font-size:11px;color:var(--amber);text-transform:uppercase;letter-spacing:.06em;}
+  .cert-title{font-family:var(--font-display);font-weight:600;font-size:.95rem;line-height:1.3;}
+  .cert-score{font-family:var(--font-mono);font-size:12px;color:var(--teal-dim);}
+  .cert-skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+  .cert-skill{font-family:var(--font-mono);font-size:11px;padding:3px 9px;border:1px solid var(--line-dark);border-radius:20px;color:var(--slate-dark);}
+
+  /* CONTACT */
+  .contact{background:var(--ink);color:var(--paper);text-align:center;padding:110px 0 60px;}
+  .contact .section-tag{color:var(--teal);display:block;text-align:center;margin-bottom:18px;}
+  .contact h2{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.2rem);font-weight:700;margin-bottom:20px;letter-spacing:-.01em;}
+  .contact p{font-style:italic;color:var(--slate);max-width:480px;margin:0 auto 40px;font-size:1.05rem;}
+  .contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:80px;}
+  footer{border-top:1px solid var(--line);padding-top:28px;display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11.5px;color:var(--slate);flex-wrap:wrap;gap:10px;}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">vigneshwar<span>.dev</span></div>
+    <div class="nav-links">
+      <a href="#about"><span class="num">01</span> About</a>
+      <a href="#skills"><span class="num">02</span> Skills</a>
+      <a href="#projects"><span class="num">03</span> Projects</a>
+      <a href="#certs"><span class="num">04</span> Certifications</a>
+      <a href="#contact"><span class="num">05</span> Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="terminal"><span class="prompt">guest@portfolio</span>:~$ whoami<span class="cursor"></span></div>
+    <h1>Vigneshwar<br>Reddy L<span class="accent">.</span></h1>
+    <p class="hero-sub">Computer Science engineer building full-stack applications, IoT systems, and cloud-connected solutions — bridging hardware, data, and software to solve real-world problems.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="val">7.57</span><span class="lbl">CGPA / 10</span></div>
+      <div class="stat"><span class="val">3</span><span class="lbl">Shipped Projects</span></div>
+      <div class="stat"><span class="val">6</span><span class="lbl">Certifications</span></div>
+      <div class="stat"><span class="val">2027</span><span class="lbl">Graduating</span></div>
+    </div>
+    <div class="hero-cta">
+      <a class="btn" href="#projects">View Projects</a>
+      <a class="btn btn-ghost" href="mailto:238r1a05am@gmail.com">Get in Touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">01 / About</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a Computer Science undergrad at <strong>CMR Engineering College, Hyderabad</strong>, passionate about building systems that sit at the intersection of software, hardware, and cloud. My work ranges from IoT-based industrial automation to full-stack health platforms — always with a focus on real-world impact.</p>
+        <p>I work across <strong>Java, Python, JavaScript, and C</strong>, and have hands-on experience with embedded systems (NodeMCU/ESP8266), JDBC-backed backends, and cloud platforms like Azure and IBM Cloud. I enjoy problems that demand both careful engineering and creative thinking.</p>
+        <p>Born <strong>02 July 2006</strong>, based in Hyderabad, Telangana. Open to internships and collaborative projects.</p>
+      </div>
+      <div class="reveal">
+        <div class="edu-card">
+          <div class="school">CMR Engineering College</div>
+          <div class="degree">B.Tech — Computer Science &amp; Engineering</div>
+          <div class="meta"><span>CGPA 7.57 / 10</span><span>2023 – 2027</span></div>
+        </div>
+        <div class="edu-card" style="border-left-color:var(--teal-dim);">
+          <div class="school">Sri Chaitanya Junior College</div>
+          <div class="degree">Class 12 (Intermediate)</div>
+          <div class="meta"><span>95.40%</span><span>2021 – 2023</span></div>
+        </div>
+        <div class="edu-card" style="border-left-color:var(--slate-dark);">
+          <div class="school">Secondary School</div>
+          <div class="degree">Class 10</div>
+          <div class="meta"><span>CGPA 10 / 10</span><span>–2021</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="skills-section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">02 / Skills</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="skill-cols">
+      <div class="skill-col reveal">
+        <h3>Languages</h3>
+        <div class="tag-cloud">
+          <span class="tag">Java</span>
+          <span class="tag">Python</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">C</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-col reveal">
+        <h3>Tools &amp; Platforms</h3>
+        <div class="tag-cloud">
+          <span class="tag">Git &amp; GitHub</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">JDBC</span>
+          <span class="tag">NetBeans</span>
+          <span class="tag">VS Code</span>
+          <span class="tag">Eclipse</span>
+          <span class="tag">Arduino IDE</span>
+          <span class="tag">Blynk IoT</span>
+          <span class="tag">IBM Cloud</span>
+          <span class="tag">Azure</span>
+        </div>
+      </div>
+      <div class="skill-col reveal">
+        <h3>Soft Skills</h3>
+        <div class="soft-list">
+          <div>Problem Solving</div>
+          <div>Collaboration &amp; Teamwork</div>
+          <div>Communication</div>
+          <div>Adaptability</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">03 / Projects</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="commit-log reveal">
+
+      <div class="commit">
+        <div class="commit-meta">
+          <span class="commit-hash">#iot-2026</span>
+          <span class="commit-date">Jan – Mar 2026</span>
+          <div class="commit-bar"></div>
+        </div>
+        <div class="commit-body">
+          <div class="commit-title">
+            Industrial Automation in IoT
+            <a href="https://drive.google.com/file/d/1RyGt1btGfdVr2pG0UWLEwqjKKejrc2ai/view?usp=drivesdk" target="_blank" rel="noopener">↗ View</a>
+          </div>
+          <div class="commit-stack">IoT · NodeMCU/ESP8266 · Blynk Cloud · Arduino IDE · Wi-Fi · Team of 4</div>
+          <p class="commit-desc">Upgraded traditional wired industrial control frameworks to a smart, wireless ecosystem aligned with Industry 4.0 standards. The system uses a NodeMCU/ESP8266 microcontroller linked to the Blynk IoT cloud platform over Wi-Fi, allowing operators to monitor and remotely toggle industrial appliances — fans, motors, lights — with minimal latency.</p>
+          <span class="commit-diff">+ remote monitoring &amp; control via cloud dashboard with minimal latency</span>
+        </div>
+      </div>
+
+      <div class="commit">
+        <div class="commit-meta">
+          <span class="commit-hash">#web-2025</span>
+          <span class="commit-date">Mar – May 2025</span>
+          <div class="commit-bar" style="background:var(--teal-dim);"></div>
+        </div>
+        <div class="commit-body">
+          <div class="commit-title">
+            Health Connect
+            <a href="https://github.com/vigneshwarlankala/healthconnect" target="_blank" rel="noopener">↗ GitHub</a>
+          </div>
+          <div class="commit-stack">HTML · CSS · JavaScript · Frontend · Team of 4</div>
+          <p class="commit-desc">A health and wellness web application for users aged 10–50, providing fitness guidance, nutrition information, wellness recommendations, symptom-checking features, and health calculators. Includes an interactive nutritional facts database delivering personalised health insights. Contributed as frontend developer — building responsive pages, user-friendly UI, and integrating health-related resources.</p>
+          <span class="commit-diff">+ responsive design with dynamic content rendering for cross-device access</span>
+        </div>
+      </div>
+
+      <div class="commit">
+        <div class="commit-meta">
+          <span class="commit-hash">#java-2025</span>
+          <span class="commit-date">Feb – Mar 2025</span>
+          <div class="commit-bar" style="background:var(--amber);"></div>
+        </div>
+        <div class="commit-body">
+          <div class="commit-title">
+            Hospital Management System
+            <a href="https://github.com/vigneshwarlankala/hospital-management-system/tree/main" target="_blank" rel="noopener">↗ GitHub</a>
+          </div>
+          <div class="commit-stack">Java · JDBC · MySQL · OOP · Solo Project</div>
+          <p class="commit-desc">A backend system to streamline hospital operations — patient registration, doctor management, appointment scheduling, and medical records — all through a centralised JDBC-connected database. Applied OOP principles for a scalable, maintainable architecture with full CRUD operations.</p>
+          <span class="commit-diff">+ automated record-keeping; reduced manual effort &amp; improved data accessibility</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">04 / Certifications</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="certs-grid reveal">
+
+      <div class="cert-card">
+        <div class="cert-provider">Salesforce</div>
+        <div class="cert-title">Agentforce Specialist</div>
+        <div class="cert-score">AI Agents — 81 / 100</div>
+        <div class="cert-skills">
+          <span class="cert-skill">Agentforce</span>
+          <span class="cert-skill">AI Agents</span>
+          <span class="cert-skill">Prompt Builder</span>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-provider">IBM SkillsBuild</div>
+        <div class="cert-title">Cloud Computing Fundamentals</div>
+        <div class="cert-score">100 / 100</div>
+        <div class="cert-skills">
+          <span class="cert-skill">Cloud Services</span>
+          <span class="cert-skill">Cloud Security</span>
+          <span class="cert-skill">Virtualization</span>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-provider">IBM SkillsBuild</div>
+        <div class="cert-title">Developing &amp; Deploying Software in the Cloud</div>
+        <div class="cert-score">100 / 100</div>
+        <div class="cert-skills">
+          <span class="cert-skill">Cloud Dev</span>
+          <span class="cert-skill">Deployment</span>
+          <span class="cert-skill">Software Eng.</span>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-provider">IBM SkillsBuild</div>
+        <div class="cert-title">Introduction to Large Language Models</div>
+        <div class="cert-score">100 / 100</div>
+        <div class="cert-skills">
+          <span class="cert-skill">Gen AI</span>
+          <span class="cert-skill">LLMs</span>
+          <span class="cert-skill">NLP</span>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-provider">SINE, IIT Bombay</div>
+        <div class="cert-title">RDBMS PostgreSQL Training</div>
+        <div class="cert-score">82.50 / 100</div>
+        <div class="cert-skills">
+          <span class="cert-skill">RDBMS</span>
+          <span class="cert-skill">PostgreSQL</span>
+          <span class="cert-skill">Data Analysis</span>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-provider">EduPyramids, IIT Bombay</div>
+        <div class="cert-title">NetBeans Training</div>
+        <div class="cert-score">94 / 100</div>
+        <div class="cert-skills">
+          <span class="cert-skill">Java</span>
+          <span class="cert-skill">NetBeans IDE</span>
+          <span class="cert-skill">App Dev</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <span class="section-tag">05 / Contact</span>
+    <h2>Let's build something<br>worth shipping.</h2>
+    <p>Open to internships, collaborations, and conversations about software engineering, IoT, or whatever you're building next.</p>
+    <div class="contact-links">
+      <a class="btn" href="mailto:238r1a05am@gmail.com">Email me</a>
+      <a class="btn btn-ghost" href="https://github.com/vigneshwarlankala" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/vigneshwar-reddy-lankala-b62609413" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <footer>
+      <span>© 2026 Vigneshwar Reddy Lankala · Hyderabad, Telangana</span>
+      <span>+91-9121582087 · 238r1a05am@gmail.com</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
